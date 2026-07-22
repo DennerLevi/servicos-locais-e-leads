@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+export async function getStaticPaths() {
+  return siteConfig.services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+export interface Props {
+  service: (typeof siteConfig.services)[0];
+}
+const { service } = Astro.props;
+const phoneHref = `tel:+${siteConfig.nap.phone}`;
+const whatsappHref = `https://wa.me/${siteConfig.nap.whatsapp}?text=${encodeURIComponent(`${siteConfig.nap.whatsappMessage} — ${service.title}`)}`;
+---
+
+<BaseLayout
+  title={service.title}
+  description={service.summary}
+  noindex={siteConfig.mode === 'demo'}
+>
+  <section class="section-padding">
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl">
+        <nav aria-label="Breadcrumb" class="mb-6 text-sm text-surface-500">
+          <a href="/" class="hover:text-primary-600">Início</a>
+          <span class="mx-2">/</span>
+          <a href="/servicos" class="hover:text-primary-600">Serviços</a>
+          <span class="mx-2">/</span>
+          <span aria-current="page" class="text-surface-800">{service.title}</span>
+        </nav>
+
+        <h1 class="section-title">{service.title}</h1>
+        <p class="section-subtitle">{service.description}</p>
+
+        <!-- Benefits -->
+        <div class="mt-10">
+          <h2 class="text-xl font-bold text-surface-900">Benefícios</h2>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            {service.benefits.map((benefit) => (
+              <li class="flex items-start gap-3 rounded-xl bg-primary-50 p-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-5 w-5 shrink-0 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-sm text-surface-700">{benefit}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Process -->
+        <div class="mt-12">
+          <h2 class="text-xl font-bold text-surface-900">Como Funciona</h2>
+          <div class="mt-6 space-y-4">
+            {service.process.map((step) => (
+              <div class="flex gap-4 rounded-xl border border-surface-200 bg-white p-5">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-bold text-white">
+                  {step.step.charAt(0)}
+                </span>
+                <div>
+                  <h3 class="font-semibold text-surface-900">{step.step}</h3>
+                  <p class="mt-1 text-sm text-surface-500">{step.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-12 rounded-2xl bg-primary-600 p-8 text-center text-white">
+          <h2 class="text-2xl font-bold">Solicite um Orçamento</h2>
+          <p class="mt-2 text-primary-100">{service.cta}</p>
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href={`https://wa.me/${siteConfig.nap.whatsapp}?text=${encodeURIComponent(`${siteConfig.nap.whatsappMessage} — ${service.title}`)}`} target="_blank" rel="noopener noreferrer" class="btn-accent min-w-[200px]">
+              WhatsApp
+            </a>
+            <a href={phoneHref} class="btn-outline border-white text-white hover:bg-primary-700 min-w-[200px]">
+              Ligar Agora
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

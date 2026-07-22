@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import QuoteForm from '@/components/forms/QuoteForm';
+---
+
+<BaseLayout
+  title="Contato"
+  description="Entre em contato conosco para solicitar um orçamento sem compromisso."
+  noindex={siteConfig.mode === 'demo'}
+>
+  <section class="section-padding">
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl">
+        <h1 class="section-title">Solicite um Orçamento</h1>
+        <p class="section-subtitle">
+          Preencha o formulário e entraremos em contato em até 24 horas.
+        </p>
+
+        <div class="mt-10 grid gap-8 lg:grid-cols-5">
+          <!-- Contact info -->
+          <div class="space-y-6 lg:col-span-2">
+            <div class="card">
+              <h2 class="text-sm font-semibold uppercase tracking-wider text-surface-500">Telefone</h2>
+              <a href={`tel:+${siteConfig.nap.phone}`} class="mt-1 block text-xl font-bold text-primary-700 hover:text-primary-600">
+                {siteConfig.nap.phoneFormatted}
+              </a>
+            </div>
+
+            <div class="card">
+              <h2 class="text-sm font-semibold uppercase tracking-wider text-surface-500">WhatsApp</h2>
+              <a
+                href={`https://wa.me/${siteConfig.nap.whatsapp}?text=${encodeURIComponent(siteConfig.nap.whatsappMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-1 block text-xl font-bold text-primary-700 hover:text-primary-600"
+              >
+                {siteConfig.nap.phoneFormatted}
+              </a>
+            </div>
+
+            <div class="card">
+              <h2 class="text-sm font-semibold uppercase tracking-wider text-surface-500">E-mail</h2>
+              <a href={`mailto:${siteConfig.nap.email}`} class="mt-1 block text-base text-primary-700 hover:text-primary-600 break-all">
+                {siteConfig.nap.email}
+              </a>
+            </div>
+
+            {siteConfig.nap.address && (
+              <div class="card">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-surface-500">Endereço</h2>
+                <p class="mt-1 text-surface-600">
+                  {siteConfig.nap.address.street}<br />
+                  {siteConfig.nap.address.neighborhood} — {siteConfig.nap.address.city}, {siteConfig.nap.address.state}
+                </p>
+                {siteConfig.nap.address.mapUrl && (
+                  <a href={siteConfig.nap.address.mapUrl} target="_blank" rel="noopener noreferrer" class="btn-outline mt-3 text-sm">
+                    Ver no mapa
+                  </a>
+                )}
+              </div>
+            )}
+
+            <div class="card">
+              <h2 class="text-sm font-semibold uppercase tracking-wider text-surface-500">Horários</h2>
+              <ul class="mt-2 space-y-1 text-sm text-surface-600">
+                {siteConfig.hours.map((h) => (
+                  <li class="flex justify-between">
+                    <span>{h.days}</span>
+                    <span>{h.isClosed ? 'Fechado' : `${h.open} às ${h.close}`}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div class="lg:col-span-3">
+            <QuoteForm client:only="react" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

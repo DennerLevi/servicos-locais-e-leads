@@ -1,0 +1,80 @@
+---
+import { siteConfig } from '@/config/site';
+import '@/styles/theme.css';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import CtaMobileBar from '@/components/layout/CtaMobileBar.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname, siteConfig.seo.canonicalUrl).href;
+const socialImage = siteConfig.seo.socialImage
+  ? new URL(siteConfig.seo.socialImage, siteConfig.seo.canonicalUrl).href
+  : undefined;
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title} | {siteConfig.brand.name}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={`${title} | ${siteConfig.brand.name}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={siteConfig.seo.locale} />
+    <meta property="og:site_name" content={siteConfig.brand.name} />
+    {socialImage && <meta property="og:image" content={socialImage} />}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | ${siteConfig.brand.name}`} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+
+    <!-- Robots -->
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" type="image/svg+xml" href={siteConfig.brand.favicon} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
+
+    {siteConfig.mode === 'demo' && (
+      <div class="demo-badge" role="status">
+        ⚡ Demonstração — Empresa fictícia
+      </div>
+    )}
+
+    <Header />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <CtaMobileBar />
+
+    <!-- Demo mode prevents data collection -->
+    {siteConfig.mode !== 'demo' && siteConfig.integrations.analytics?.cloudflare && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={`{"token": "${siteConfig.integrations.analytics.cloudflare}"}`}
+      ></script>
+    )}
+  </body>
+</html>

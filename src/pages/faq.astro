@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<BaseLayout
+  title="Perguntas Frequentes"
+  description="Tire suas dúvidas sobre nossos serviços de climatização."
+  noindex={siteConfig.mode === 'demo'}
+>
+  <section class="section-padding">
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl">
+        <h1 class="section-title">Perguntas Frequentes</h1>
+        <p class="section-subtitle">
+          Tire suas principais dúvidas sobre nossos serviços.
+        </p>
+
+        <div class="mt-12 space-y-3">
+          {siteConfig.faq.map((item, index) => (
+            <div class="card overflow-hidden">
+              <button
+                class="faq-btn flex w-full items-center justify-between gap-4 text-left"
+                aria-expanded="false"
+                aria-controls={`faq-answer-page-${index}`}
+                type="button"
+              >
+                <span class="font-semibold text-surface-900">{item.question}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="faq-icon h-5 w-5 shrink-0 text-surface-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div id={`faq-answer-page-${index}`} class="faq-answer" role="region">
+                <div>
+                  <p class="pt-4 text-surface-600 leading-relaxed">{item.answer}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {siteConfig.faq.length === 0 && (
+          <div class="mt-12 text-center text-surface-500">
+            <p>Nenhuma pergunta frequente cadastrada no momento.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll('.faq-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      const answer = document.getElementById(btn.getAttribute('aria-controls'));
+      if (answer) {
+        answer.classList.toggle('open');
+        btn.querySelector('.faq-icon')?.classList.toggle('rotate-180');
+      }
+    });
+  });
+</script>

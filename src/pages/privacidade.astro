@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<BaseLayout
+  title="Política de Privacidade"
+  description="Política de privacidade do site."
+  noindex={siteConfig.mode === 'demo'}
+>
+  <section class="section-padding">
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl">
+        <h1 class="section-title">Política de Privacidade</h1>
+
+        {siteConfig.mode === 'demo' && (
+          <div class="mt-6 rounded-xl bg-accent-50 p-4 text-sm text-accent-800">
+            <strong>⚠️ Modelo de demonstração:</strong> Este texto é ilustrativo. Substitua pela política
+            jurídica adequada antes da publicação em produção.
+          </div>
+        )}
+
+        <div class="mt-8 prose prose-surface max-w-none">
+          <p>Última atualização: {siteConfig.legal.updatedAt}</p>
+
+          <h2>1. Introdução</h2>
+          <p>
+            A {siteConfig.brand.name} valoriza a privacidade dos seus clientes. Esta política
+            descreve como tratamos as informações pessoais coletadas através do nosso site.
+          </p>
+
+          <h2>2. Dados Coletados</h2>
+          <p>Podemos coletar as seguintes informações quando você preenche nosso formulário de contato:</p>
+          <ul>
+            <li>Nome completo</li>
+            <li>Telefone ou e-mail</li>
+            <li>Serviço de interesse</li>
+            <li>Região ou CEP</li>
+            <li>Mensagem opcional</li>
+            <li>Parâmetros de campanha (UTMs) quando aplicável</li>
+          </ul>
+
+          <h2>3. Uso dos Dados</h2>
+          <p>Utilizamos seus dados exclusivamente para:</p>
+          <ul>
+            <li>Responder a solicitações de orçamento</li>
+            <li>Agendar visitas técnicas</li>
+            <li>Prestar informações sobre nossos serviços</li>
+          </ul>
+
+          <h2>4. Compartilhamento</h2>
+          <p>
+            Não compartilhamos seus dados pessoais com terceiros para fins de marketing.
+            Seus dados são armazenados de forma segura e acessíveis apenas à nossa equipe.
+          </p>
+
+          <h2>5. Cookies</h2>
+          <p>
+            Este site pode utilizar cookies essenciais para funcionamento. Cookies de
+            rastreamento ou analytics são opcionais e exigem configuração explícita.
+          </p>
+
+          <h2>6. Seus Direitos</h2>
+          <p>
+            Você pode solicitar a correção, exclusão ou portabilidade dos seus dados a qualquer
+            momento entrando em contato conosco pelo e-mail {siteConfig.nap.email}.
+          </p>
+
+          <h2>7. Contato</h2>
+          <p>
+            Para questões sobre esta política, entre em contato pelo e-mail {siteConfig.nap.email}
+            ou telefone {siteConfig.nap.phoneFormatted}.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

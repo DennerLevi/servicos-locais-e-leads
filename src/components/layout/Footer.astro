@@ -1,0 +1,90 @@
+---
+import { siteConfig } from '@/config/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-surface-200 bg-surface-900 text-surface-300">
+  <div class="container-page py-12">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand -->
+      <div class="space-y-3">
+        <h3 class="text-lg font-bold text-white">{siteConfig.brand.name}</h3>
+        <p class="text-sm leading-relaxed text-surface-400">{siteConfig.brand.description}</p>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-white">Navegação</h3>
+        <ul class="space-y-2">
+          {siteConfig.navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-sm text-surface-400 transition-colors hover:text-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-white">Contato</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href={`tel:+${siteConfig.nap.phone}`} class="text-surface-400 transition-colors hover:text-white">
+              {siteConfig.nap.phoneFormatted}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`https://wa.me/${siteConfig.nap.whatsapp}?text=${encodeURIComponent(siteConfig.nap.whatsappMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-surface-400 transition-colors hover:text-white"
+            >
+              WhatsApp
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${siteConfig.nap.email}`} class="text-surface-400 transition-colors hover:text-white">
+              {siteConfig.nap.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Hours -->
+      <div>
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-white">Horários</h3>
+        <ul class="space-y-1.5 text-sm text-surface-400">
+          {siteConfig.hours.map((h) => (
+            <li class="flex justify-between gap-4">
+              <span>{h.days}</span>
+              <span class="text-surface-300">
+                {h.isClosed ? 'Fechado' : `${h.open} às ${h.close}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-surface-700 pt-6 text-center text-xs text-surface-500">
+      <p>
+        &copy; {currentYear} {siteConfig.brand.name}. Todos os direitos reservados.
+      </p>
+      {siteConfig.mode === 'demo' && (
+        <p class="mt-1 text-accent-400/70">
+          ⚡ Site de demonstração — conteúdo fictício. Não coleta dados reais.
+        </p>
+      )}
+      <p class="mt-1">
+        <a href="/privacidade" class="underline hover:text-surface-300">Política de Privacidade</a>
+      </p>
+    </div>
+  </div>
+</footer>

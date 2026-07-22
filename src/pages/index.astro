@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import ServicesSection from '@/components/sections/ServicesSection.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import CtaSection from '@/components/sections/CtaSection.astro';
+---
+
+<BaseLayout
+  title="Climatização e Manutenção — Orçamento sem Compromisso"
+  description={siteConfig.brand.description}
+  noindex={siteConfig.mode === 'demo'}
+>
+  <HeroSection />
+  <ServicesSection />
+  <ProcessSection />
+  <FaqSection />
+  <CtaSection />
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description="A página que você procura não existe."
+  noindex={true}
+>
+  <section class="section-padding">
+    <div class="container-page">
+      <div class="mx-auto max-w-lg text-center">
+        <span class="text-8xl font-bold text-primary-200">404</span>
+        <h1 class="mt-4 text-3xl font-bold text-surface-900">Página não encontrada</h1>
+        <p class="mt-4 text-surface-500">
+          A página que você procura pode ter sido removida ou o endereço está incorreto.
+        </p>
+        <a href="/" class="btn-primary mt-8">
+          Voltar para o início
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
